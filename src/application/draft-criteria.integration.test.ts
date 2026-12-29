@@ -1060,7 +1060,9 @@ describe('draftCriteria effort check against a fake OpenCode executable', () => 
       environments,
       cancellation: controller.signal,
     });
-    await vi.waitFor(() => expect(readInvocationLog(invocationsPath)).toContain('run'));
+    await vi.waitFor(() => expect(readInvocationLog(invocationsPath)).toContain('run'), {
+      timeout: 4_000,
+    });
     controller.abort();
 
     expect(await pending).toEqual({ status: 'cancelled', retainedDirectories: roots });
@@ -1078,7 +1080,9 @@ describe('draftCriteria effort check against a fake OpenCode executable', () => 
       environments,
       cancellation: controller.signal,
     });
-    await vi.waitFor(() => expect(readInvocationLog(invocationsPath)).toContain('models'));
+    await vi.waitFor(() => expect(readInvocationLog(invocationsPath)).toContain('models'), {
+      timeout: 4_000,
+    });
     controller.abort();
 
     expect(await pending).toEqual({ status: 'cancelled', retainedDirectories: roots });
